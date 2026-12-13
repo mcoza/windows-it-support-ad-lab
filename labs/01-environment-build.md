@@ -8,42 +8,28 @@ The environment includes a Windows Server 2019 domain controller with two networ
 
 ## Lab environment
 
-| System | Operating System | Role |
-|---|---|---|
-| Domain Controller | Windows Server 2019 | AD DS, DNS, DHCP, authentication, RRAS/NAT routing |
-| CLIENT1 | Windows 10 | Domain-joined workstation |
-| MBR-SRV01 | Windows Server 2022 | Domain-joined member server |
+**Domain Controller (Windows Server 2019)**  
+AD DS, DNS, DHCP, authentication and RRAS/NAT routing.
+
+**CLIENT1 (Windows 10)**  
+Domain-joined workstation.
+
+**MBR-SRV01 (Windows Server 2022)**  
+Domain-joined member server.
 
 ## Network design
 
 The domain controller connects the isolated Active Directory network to VMware's NAT network.
 
-| Component | Configuration |
-|---|---|
-| External DC interface | Connected to VMware NAT |
-| Internal DC interface | `172.16.0.1/24`, no default gateway |
-| Internal network | VMware LAN Segment |
-| DHCP scope | `172.16.0.100`–`172.16.0.200` |
-| Client default gateway | `172.16.0.1` |
-| Client DNS server | `172.16.0.1` |
-| Domain | `domian.local` |
+- External DC interface: connected to VMware NAT
+- Internal DC interface: `172.16.0.1/24`, no default gateway
+- Internal network: VMware LAN Segment
+- DHCP scope: `172.16.0.100` to `172.16.0.200`
+- Client default gateway: `172.16.0.1`
+- Client DNS server: `172.16.0.1`
+- Domain: `domian.local`
 
-```text
-Internet
-   |
-VMware NAT
-   |
-External NIC
-   |
-Windows Server 2019 DC
-AD DS / DNS / DHCP / RRAS NAT
-   |
-Internal NIC: 172.16.0.1
-   |
-VMware LAN Segment
-   |----------------------|
- CLIENT1              MBR-SRV01
-```
+The domain controller connects to the internet through its external NIC on VMware NAT. Its internal NIC (`172.16.0.1/24`) connects to the VMware LAN Segment shared by CLIENT1 and MBR-SRV01. The domain controller provides AD DS, DNS, DHCP and RRAS/NAT to the internal network.
 
 ## Work completed
 
@@ -53,7 +39,7 @@ VMware LAN Segment
 - Installed Active Directory Domain Services
 - Created the `domian.local` Active Directory forest and domain
 - Configured DNS on the domain controller
-- Configured a DHCP scope for `172.16.0.100`–`172.16.0.200`
+- Configured a DHCP scope for `172.16.0.100` to `172.16.0.200`
 - Configured DHCP clients to use `172.16.0.1` as both their default gateway and DNS server
 - Configured Routing and Remote Access (RRAS) for NAT between the internal LAN and external VMware NAT interface
 - Joined CLIENT1 to the domain
