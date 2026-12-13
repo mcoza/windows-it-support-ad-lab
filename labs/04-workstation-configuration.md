@@ -1,6 +1,6 @@
-# 04 — Workstation Provisioning and Configuration
+# 04. Workstation Provisioning and Configuration
 
-**Status: Planned — exercises and evidence not yet completed.**
+**Status: Planned.**
 
 ## Scenario
 CLIENT1 is domain-joined but needs to be ready for routine employee use. Use the existing workstation; do not rebuild the domain. The Windows 10 VM is a legacy lab endpoint, not a recommendation for unsupported production use.
