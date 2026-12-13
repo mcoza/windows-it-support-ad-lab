@@ -1,8 +1,14 @@
 # Windows IT Support & Active Directory Lab
 
-A self-directed Windows IT lab built in VMware Workstation to demonstrate the lifecycle of a small domain environment: deployment, identity administration, employee onboarding, workstation configuration, incident support, maintenance and offboarding.
+## Project overview
 
-The portfolio distinguishes completed hands-on work from planned exercises.
+I built this lab to develop practical experience supporting a Windows business environment. Knowing how to configure individual services is useful, but understanding how those services work together is just as important when an employee cannot sign in, access a resource or perform their daily work.
+
+The project is organized around normal IT operations, from establishing the environment and onboarding employees to supporting their workstations, maintaining services and revoking access when they leave. Using the same environment throughout allows me to build on previous work and understand how changes to one service affect others.
+
+My goal is to demonstrate the practical responsibilities of IT support and junior systems administration, with an emphasis on diagnosing problems, making appropriate changes, verifying results and documenting the work.
+
+This is a self-directed lab built in VMware Workstation. Completed work and planned exercises are identified separately.
 
 ## Environment
 
