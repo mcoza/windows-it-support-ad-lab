@@ -1,6 +1,6 @@
-# 06 — Routine Maintenance and Recovery
+# 06. Routine Maintenance and Recovery
 
-**Status: Planned — exercises and evidence not yet completed.**
+**Status: Planned.**
 
 ## Scenario
 Perform a small scheduled maintenance window for the existing workstation and member server. Preserve service availability and record any user impact. Use lab snapshots for rollback and a separate file backup for recovery practice.
