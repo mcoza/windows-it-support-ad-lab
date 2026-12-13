@@ -6,45 +6,58 @@ The portfolio distinguishes completed hands-on work from planned exercises.
 
 ## Environment
 
-| System | OS | Role |
-|---|---|---|
-| Domain Controller | Windows Server 2019 | AD DS, DNS, DHCP, RRAS/NAT |
-| CLIENT1 | Windows 10 | Domain-joined workstation |
-| MBR-SRV01 | Windows Server 2022 | Domain-joined member server |
+**Domain Controller (Windows Server 2019)**  
+AD DS, DNS, DHCP and RRAS/NAT.
+
+**CLIENT1 (Windows 10)**  
+Domain-joined workstation.
+
+**MBR-SRV01 (Windows Server 2022)**  
+Domain-joined member server.
 
 ### Network
 
-```text
-Internet
-   |
-VMware NAT
-   |
-Windows Server 2019 DC
-AD DS / DNS / DHCP / RRAS NAT
-Internal: 172.16.0.1/24
-   |
-VMware LAN Segment
-   |----------------------|
- CLIENT1              MBR-SRV01
-```
+The domain controller connects to the internet through its external NIC on VMware NAT. Its internal NIC (`172.16.0.1/24`) connects to the VMware LAN Segment shared by CLIENT1 and MBR-SRV01. The domain controller provides AD DS, DNS, DHCP and RRAS/NAT to the internal network.
 
 - Internal subnet: `172.16.0.0/24`
-- DHCP scope: `172.16.0.100`–`172.16.0.200`
+- DHCP scope: `172.16.0.100` to `172.16.0.200`
 - Client DNS server and default gateway: `172.16.0.1`
 - Lab domain: `domian.local` (original lab naming retained)
 - Isolated training environment; Windows 10 is retained from the original build.
 
 ## Operational lifecycle
 
-| Stage | Lab | Scope | Status |
-|---|---|---|---|
-| 01 Build | [Environment Build](labs/01-environment-build.md) | Domain, DNS/DHCP, NAT, domain joins and connectivity verification | Completed |
-| 02 Organize | [User & OU Management](labs/02-user-and-ou-management.md) | Account provisioning, PowerShell, OUs, contractor expiration and LDAP | Completed |
-| 03 Onboard | [Employee Onboarding & Access](labs/03-onboarding-and-access.md) | Approved access, security groups, SMB/NTFS permissions | Planned |
-| 04 Configure | [Workstation Provisioning & Configuration](labs/04-workstation-configuration.md) | Asset inventory, software, Group Policy, remote support | Planned |
-| 05 Support | [Incident Troubleshooting & Service Desk](labs/05-incident-support.md) | Authentication, networking, access, policy, applications, peripherals, tickets and escalation | Planned |
-| 06 Maintain & recover | [Routine Maintenance & Recovery](labs/06-maintenance-and-recovery.md) | Health checks, controlled maintenance, file backup and restore | Planned |
-| 07 Offboard | [Employee Offboarding](labs/07-offboarding.md) | Access revocation, asset return, retention and verification | Planned |
+### Completed
+
+**01. [Environment Build](labs/01-environment-build.md)**
+
+Domain, DNS/DHCP, NAT, domain joins and connectivity verification.
+
+**02. [User & OU Management](labs/02-user-and-ou-management.md)**
+
+Account provisioning, PowerShell, OUs, contractor expiration and LDAP.
+
+### Planned
+
+**03. [Employee Onboarding & Access](labs/03-onboarding-and-access.md)**
+
+Approved access, security groups, SMB and NTFS permissions.
+
+**04. [Workstation Provisioning & Configuration](labs/04-workstation-configuration.md)**
+
+Asset inventory, software, Group Policy and remote support.
+
+**05. [Incident Troubleshooting & Service Desk](labs/05-incident-support.md)**
+
+Authentication, networking, access, policy, applications, peripherals, tickets and escalation.
+
+**06. [Routine Maintenance & Recovery](labs/06-maintenance-and-recovery.md)**
+
+Health checks, controlled maintenance, file backup and restore.
+
+**07. [Employee Offboarding](labs/07-offboarding.md)**
+
+Access revocation, asset return, retention and verification.
 
 Supporting evidence for completed work is in [Screenshots/](Screenshots). Planned labs contain assignments and completion criteria, not completed results.
 
