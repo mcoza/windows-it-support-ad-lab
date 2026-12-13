@@ -1,6 +1,6 @@
-# 07 — Employee Offboarding and Access Revocation
+# 07. Employee Offboarding and Access Revocation
 
-**Status: Planned — exercises and evidence not yet completed.**
+**Status: Planned.**
 
 ## Scenario
 The fictional employee onboarded in Lab 03 leaves the organization. A simulated authorized request specifies the account, effective time and data retention requirements.
