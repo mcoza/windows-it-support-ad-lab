@@ -1,6 +1,6 @@
-# 03 — Employee Onboarding and Access
+# 03. Employee Onboarding and Access
 
-**Status: Planned — exercises and evidence not yet completed.**
+**Status: Planned.**
 
 ## Scenario
 A new employee joins a department and needs to sign in to CLIENT1 and access a departmental share on MBR-SRV01. Use fictional identities and the existing domain. A simulated manager approves access; the technician must not grant administrative rights by default.
