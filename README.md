@@ -1,8 +1,8 @@
 # Windows IT Support & Active Directory Lab
 
-A small Windows domain lab built in VMware Workstation to practice **Windows Server, Active Directory, DNS/DHCP, networking, PowerShell, and troubleshooting**.
+A self-directed Windows IT lab built in VMware Workstation to demonstrate the lifecycle of a small domain environment: deployment, identity administration, employee onboarding, workstation configuration, incident support, maintenance and offboarding.
 
-This is personal lab work, not production or professional experience.
+The portfolio distinguishes completed hands-on work from planned exercises.
 
 ## Environment
 
@@ -28,34 +28,40 @@ VMware LAN Segment
  CLIENT1              MBR-SRV01
 ```
 
-- internal subnet: `172.16.0.0/24`
+- Internal subnet: `172.16.0.0/24`
 - DHCP scope: `172.16.0.100`–`172.16.0.200`
-- clients use `172.16.0.1` for DNS and their default gateway
-- lab domain: `domian.local` *(original lab name retained)*
+- Client DNS server and default gateway: `172.16.0.1`
+- Lab domain: `domian.local` (original lab naming retained)
+- Isolated training environment; Windows 10 is retained from the original build.
 
-## Documented hands-on work
+## Operational lifecycle
 
-### [Environment Build](labs/01-environment-build.md)
-Built the domain environment, configured AD DS/DNS/DHCP and RRAS/NAT, joined a Windows 10 client and Windows Server 2022 member server, and verified connectivity and domain membership.
+| Stage | Lab | Scope | Status |
+|---|---|---|---|
+| 01 Build | [Environment Build](labs/01-environment-build.md) | Domain, DNS/DHCP, NAT, domain joins and connectivity verification | Completed |
+| 02 Organize | [User & OU Management](labs/02-user-and-ou-management.md) | Account provisioning, PowerShell, OUs, contractor expiration and LDAP | Completed |
+| 03 Onboard | [Employee Onboarding & Access](labs/03-onboarding-and-access.md) | Approved access, security groups, SMB/NTFS permissions | Planned |
+| 04 Configure | [Workstation Provisioning & Configuration](labs/04-workstation-configuration.md) | Asset inventory, software, Group Policy, remote support | Planned |
+| 05 Support | [Incident Troubleshooting & Service Desk](labs/05-incident-support.md) | Authentication, networking, access, policy, applications, peripherals, tickets and escalation | Planned |
+| 06 Maintain & recover | [Routine Maintenance & Recovery](labs/06-maintenance-and-recovery.md) | Health checks, controlled maintenance, file backup and restore | Planned |
+| 07 Offboard | [Employee Offboarding](labs/07-offboarding.md) | Access revocation, asset return, retention and verification | Planned |
 
-### [User & OU Management](labs/02-user-and-ou-management.md)
-Created and organized Active Directory users and OUs, automated bulk user provisioning with PowerShell, configured account attributes, and verified objects with Active Directory tools and LDAP search.
+Supporting evidence for completed work is in [Screenshots/](Screenshots). Planned labs contain assignments and completion criteria, not completed results.
 
-Supporting screenshots are stored in [`Screenshots/`](Screenshots).
+## Skills demonstrated to date
 
-## Skills represented
-
-- Windows Server administration fundamentals
-- Active Directory Domain Services
-- DNS and DHCP configuration
-- Windows Server RRAS/NAT
+- Windows Server administration and Active Directory Domain Services
+- DNS, DHCP, RRAS/NAT, IPv4 addressing and virtual networking
 - Windows domain joins and computer accounts
 - Active Directory user and OU management
-- PowerShell-based user provisioning
-- account attribute management and LDAP filtering
-- IPv4 addressing and virtual networking
-- connectivity, DNS, and domain troubleshooting
+- PowerShell-based bulk user provisioning
+- Account attributes, contractor expiration and LDAP filtering
+- Connectivity, DNS resolution and domain membership verification
 
-## Note on the domain name
+## Scope and evidence standards
 
-The original build used `domian.local` due to a naming typo. It is kept in the documentation because it reflects the environment that was actually built rather than rewriting the history of the lab.
+The core portfolio targets IT support and junior Windows systems administration, using the existing lab rather than expanding into infrastructure engineering. Each planned exercise requires a real observation, a documented action and a verification of the outcome; simulated requests and incidents are labeled accordingly. Ticketing, troubleshooting, authorization, security and verification apply throughout the lifecycle.
+
+Microsoft 365, Entra ID and Intune are a complementary modern-workplace extension when an appropriate training tenant is available. They are not part of the completed on-premises environment. VPN client and physical hardware support may also be practiced separately where the available equipment permits.
+
+The original build used the domain name `domian.local` due to a typo. It is retained to match the original environment and evidence.
